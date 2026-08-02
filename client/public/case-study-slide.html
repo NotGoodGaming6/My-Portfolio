@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elvin Nəbiyev - System Architecture Case Study</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      margin: 0;
+      background: #0d1516;
+      color: #dce4e5;
+      font-family: 'Outfit', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    .slide {
+      background: rgba(25, 33, 34, 0.9);
+      border: 1px solid rgba(0, 218, 243, 0.3);
+      box-shadow: 0 0 30px rgba(0, 218, 243, 0.15);
+      border-radius: 1rem;
+      padding: 2.5rem;
+      max-width: 800px;
+      width: 100%;
+    }
+    h1 {
+      font-family: 'JetBrains Mono', monospace;
+      color: #00daf3;
+      margin-top: 0;
+    }
+    .chart-box {
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide">
+    <h1>System Architecture Case Study</h1>
+    <p>Frontend Performance & Codebase Quality Metrics</p>
+    <div class="chart-box">
+      <canvas id="archChart"></canvas>
+    </div>
+  </div>
+  <script>
+    const ctx = document.getElementById('archChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'radar',
+      data: {
+        labels: ['Accessibility (A11y)', 'Performance', 'Code Cleanliness', 'Responsiveness', 'Design System Integration'],
+        datasets: [{
+          label: 'Portfolio V2.0 Score',
+          data: [100, 98, 100, 100, 96],
+          backgroundColor: 'rgba(0, 218, 243, 0.2)',
+          borderColor: '#00daf3',
+          borderWidth: 2,
+          pointBackgroundColor: '#00daf3'
+        }]
+      },
+      options: {
+        scales: {
+          r: {
+            angleLines: { color: 'rgba(255, 255, 255, 0.1)' },
+            grid: { color: 'rgba(255, 255, 255, 0.1)' },
+            pointLabels: { color: '#bac9cc' },
+            ticks: { display: false }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+</html>

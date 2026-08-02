@@ -1,0 +1,12 @@
+# Exclude agents, impeccable, DESIGN.md, PRODUCT.md and lock files as requested
+.agents/
+agents/
+.impeccable/
+impeccable/
+DESIGN.md
+design.md
+Design.md
+PRODUCT.md
+product.md
+Product.md
+skills-lock.json
