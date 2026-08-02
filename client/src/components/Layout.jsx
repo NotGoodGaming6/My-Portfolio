@@ -1,13 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { NavLink, Link } from 'react-router-dom';
-import { Menu, X, Terminal as TerminalIcon, Globe, Sun, Moon } from 'lucide-react';
+import { NavLink, Link, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Menu, X, Terminal as TerminalIcon, Globe, Sun, Moon, ChevronUp } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 
 const Layout = ({ children }) => {
   const { language, setLanguage, t } = useLanguage();
+  const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'dark');
+
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [location.pathname]);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
@@ -131,70 +137,87 @@ const Layout = ({ children }) => {
           </button>
         </div>
 
-        {isMobileMenuOpen && (
-          <div className="md:hidden absolute top-20 left-0 w-full bg-background/95 border-b border-white/10 backdrop-blur-xl flex flex-col py-6 px-4 z-30 transition-all duration-300 shadow-2xl">
-            <ul className="flex flex-col gap-6 mb-6">
-              {navLinks.map((link) => (
-                <li key={link.path}>
-                  <NavLink
-                    to={link.path}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className={({ isActive }) =>
-                      `font-label-sm text-[14px] uppercase tracking-widest block py-2 ${
-                        isActive ? 'text-primary font-bold' : 'text-on-surface-variant'
-                      }`
-                    }
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -15, scaleY: 0.95 }}
+              animate={{ opacity: 1, y: 0, scaleY: 1 }}
+              exit={{ opacity: 0, y: -15, scaleY: 0.95 }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              style={{ transformOrigin: 'top center' }}
+              className="md:hidden absolute top-20 left-0 w-full bg-background/95 border-b border-white/10 backdrop-blur-xl flex flex-col py-6 px-4 z-30 shadow-2xl"
+            >
+              <ul className="flex flex-col gap-6 mb-6">
+                {navLinks.map((link, index) => (
+                  <motion.li 
+                    key={link.path}
+                    initial={{ opacity: 0, x: -15 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.05 + index * 0.04, duration: 0.25 }}
                   >
-                    {link.name}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-            <div className="flex flex-col gap-4">
-              
-              <div className="flex items-center justify-between border border-white/10 rounded px-4 py-3 bg-white/5">
-                <span className="font-label-sm text-xs text-on-surface-variant uppercase flex items-center gap-2">
-                  {theme === 'dark' ? <Moon className="w-4 h-4 text-primary" /> : <Sun className="w-4 h-4 text-yellow-400" />} Mode
-                </span>
-                <button
-                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                  className="relative w-12 h-6 rounded-full bg-white/10 p-0.5 border border-white/15 transition-colors focus:outline-none flex items-center shadow-inner cursor-pointer"
-                >
-                  <div 
-                    className={`w-5 h-5 rounded-full flex items-center justify-center transition-transform duration-300 shadow-md ${
-                      theme === 'light' ? 'translate-x-6 bg-amber-400 text-amber-950' : 'translate-x-0 bg-primary text-background'
-                    }`}
+                    <NavLink
+                      to={link.path}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className={({ isActive }) =>
+                        `font-label-sm text-[14px] uppercase tracking-widest block py-2 ${
+                          isActive ? 'text-primary font-bold' : 'text-on-surface-variant'
+                        }`
+                      }
+                    >
+                      {link.name}
+                    </NavLink>
+                  </motion.li>
+                ))}
+              </ul>
+              <motion.div 
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.25, duration: 0.25 }}
+                className="flex flex-col gap-4"
+              >
+                <div className="flex items-center justify-between border border-white/10 rounded px-4 py-3 bg-white/5">
+                  <span className="font-label-sm text-xs text-on-surface-variant uppercase flex items-center gap-2">
+                    {theme === 'dark' ? <Moon className="w-4 h-4 text-primary" /> : <Sun className="w-4 h-4 text-yellow-400" />} Mode
+                  </span>
+                  <button
+                    onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                    className="relative w-12 h-6 rounded-full bg-white/10 p-0.5 border border-white/15 transition-colors focus:outline-none flex items-center shadow-inner cursor-pointer"
                   >
-                    {theme === 'dark' ? <Moon className="w-3 h-3" /> : <Sun className="w-3 h-3" />}
-                  </div>
-                </button>
-              </div>
-
-              <div className="flex items-center justify-between border border-white/10 rounded px-4 py-3 bg-white/5">
-                <span className="font-label-sm text-xs text-on-surface-variant uppercase flex items-center gap-2">
-                  <Globe className="w-4 h-4" /> Language
-                </span>
-                <div className="flex gap-2">
-                  {languages.map((lang) => (
-                    <button
-                      key={lang}
-                      onClick={() => {
-                        setLanguage(lang);
-                        setIsMobileMenuOpen(false);
-                      }}
-                      className={`px-3 py-1 rounded font-label-sm text-xs font-bold transition-colors ${
-                        language === lang ? 'bg-primary text-background' : 'border border-white/10 text-on-surface-variant'
+                    <div 
+                      className={`w-5 h-5 rounded-full flex items-center justify-center transition-transform duration-300 shadow-md ${
+                        theme === 'light' ? 'translate-x-6 bg-amber-400 text-amber-950' : 'translate-x-0 bg-primary text-background'
                       }`}
                     >
-                      {lang}
-                    </button>
-                  ))}
+                      {theme === 'dark' ? <Moon className="w-3 h-3" /> : <Sun className="w-3 h-3" />}
+                    </div>
+                  </button>
                 </div>
-              </div>
 
-            </div>
-          </div>
-        )}
+                <div className="flex items-center justify-between border border-white/10 rounded px-4 py-3 bg-white/5">
+                  <span className="font-label-sm text-xs text-on-surface-variant uppercase flex items-center gap-2">
+                    <Globe className="w-4 h-4" /> Language
+                  </span>
+                  <div className="flex gap-2">
+                    {languages.map((lang) => (
+                      <button
+                        key={lang}
+                        onClick={() => {
+                          setLanguage(lang);
+                          setIsMobileMenuOpen(false);
+                        }}
+                        className={`px-3 py-1 rounded font-label-sm text-xs font-bold transition-colors ${
+                          language === lang ? 'bg-primary text-background' : 'border border-white/10 text-on-surface-variant'
+                        }`}
+                      >
+                        {lang}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
 
       <main className="flex-grow pt-20 relative z-10">
@@ -234,6 +257,17 @@ const Layout = ({ children }) => {
 
         </div>
       </footer>
+
+      <motion.button
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: scrollProgress > 15 ? 1 : 0, scale: scrollProgress > 15 ? 1 : 0.8 }}
+        transition={{ duration: 0.3 }}
+        onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+        className={`fixed bottom-6 right-6 z-50 p-3 rounded-full bg-primary text-background shadow-[0_0_20px_var(--primary-glow-btn)] hover:scale-110 active:scale-95 transition-transform ${scrollProgress > 15 ? 'pointer-events-auto' : 'pointer-events-none'}`}
+        title="Yuxarı qalx / Scroll to Top"
+      >
+        <ChevronUp className="w-5 h-5 stroke-[2.5]" />
+      </motion.button>
     </div>
   );
 };

@@ -1,4 +1,4 @@
-import { useRef, useEffect, useMemo } from 'react';
+import { useRef, useMemo } from 'react';
 import { motion, useInView } from 'framer-motion';
 
 const SplitText = ({
@@ -15,60 +15,82 @@ const SplitText = ({
   onAnimationComplete
 }) => {
   const containerRef = useRef(null);
-  const isInView = useInView(containerRef, { once: true, amount: threshold });
-  const completedCount = useRef(0);
+  const isInView = useInView(containerRef, { once: true, amount: threshold, margin: "0px 0px -60px 0px" });
 
-  const elements = useMemo(() => {
-    if (splitBy === 'chars') {
-      return text.split('').map((char, i) => ({
-        content: char,
-        key: `char-${i}`
-      }));
-    }
-    if (splitBy === 'words') {
-      return text.split(' ').map((word, i) => ({
-        content: word,
-        key: `word-${i}`
-      }));
-    }
-    return text.split('\n').map((line, i) => ({
-      content: line,
-      key: `line-${i}`
-    }));
-  }, [text, splitBy]);
+  const words = useMemo(() => {
+    if (!text) return [];
+    let charIndex = 0;
+    return text.split(' ').map((wordStr, wordIdx) => {
+      const chars = wordStr.split('').map((char) => {
+        const item = {
+          char,
+          index: charIndex,
+          key: `c-${charIndex}`
+        };
+        charIndex++;
+        return item;
+      });
+      return {
+        word: wordStr,
+        chars,
+        key: `w-${wordIdx}`
+      };
+    });
+  }, [text]);
 
-  const handleComplete = () => {
-    completedCount.current++;
-    if (completedCount.current === elements.length && onAnimationComplete) {
-      onAnimationComplete();
-    }
-  };
+  const totalChars = useMemo(() => {
+    return words.reduce((acc, w) => acc + w.chars.length, 0);
+  }, [words]);
 
   return (
-    <Tag
-      ref={containerRef}
-      className={className}
-      style={{ display: 'inline' }}
-    >
-      {elements.map((el, index) => (
-        <span key={el.key} style={{ display: 'inline-block', whiteSpace: 'pre-wrap' }}>
-          <motion.span
-            initial={from}
-            animate={isInView ? to : from}
-            transition={{
-              duration,
-              delay: (index * delay) / 1000,
-              ease,
-            }}
-            onAnimationComplete={index === elements.length - 1 ? handleComplete : undefined}
-            style={{
-              display: 'inline-block',
-              willChange: 'transform, opacity, filter',
-            }}
-          >
-            {el.content}
-          </motion.span>
-          {splitBy === 'words' && index < elements.length - 1 ? ' ' : ''}
+    <Tag ref={containerRef} className={className}>
+      {words.map((wordObj, wordIdx) => (
+        <span
+          key={wordObj.key}
+          style={{ display: 'inline-block', whiteSpace: 'nowrap' }}
+        >
+          {splitBy === 'chars' ? (
+            wordObj.chars.map((charObj) => (
+              <motion.span
+                key={charObj.key}
+                initial={from}
+                animate={isInView ? to : from}
+                transition={{
+                  duration,
+                  delay: (charObj.index * delay) / 1000,
+                  ease,
+                }}
+                onAnimationComplete={
+                  charObj.index === totalChars - 1 && onAnimationComplete
+                    ? onAnimationComplete
+                    : undefined
+                }
+                style={{
+                  display: 'inline-block',
+                  willChange: 'transform, opacity, filter',
+                }}
+              >
+                {charObj.char}
+              </motion.span>
+            ))
+          ) : (
+            <motion.span
+              initial={from}
+              animate={isInView ? to : from}
+              transition={{
+                duration,
+                delay: (wordIdx * delay) / 1000,
+                ease,
+              }}
+              style={{
+                display: 'inline-block',
+                willChange: 'transform, opacity, filter',
+              }}
+            >
+              {wordObj.word}
+            </motion.span>
+          )}
+          {wordIdx < words.length - 1 && '\u00A0'}
         </span>
       ))}
     </Tag>

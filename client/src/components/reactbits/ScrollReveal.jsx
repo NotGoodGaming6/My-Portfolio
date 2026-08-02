@@ -13,7 +13,7 @@ const ScrollReveal = ({
   blur = false,
 }) => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once, amount: threshold });
+  const isInView = useInView(ref, { once, amount: threshold, margin: "0px 0px -80px 0px" });
 
   const directionMap = {
     up: { y: distance },
