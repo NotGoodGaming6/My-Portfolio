@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { Menu, X, Terminal as TerminalIcon, Globe, Sun, Moon, ChevronUp } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 
@@ -8,8 +8,10 @@ const Layout = ({ children }) => {
   const { language, setLanguage, t } = useLanguage();
   const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [showBackToTop, setShowBackToTop] = useState(false);
   const [theme, setTheme] = useState(localStorage.getItem('theme') || 'dark');
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30, restDelta: 0.001 });
 
   useEffect(() => {
     setIsMobileMenuOpen(false);
@@ -22,12 +24,10 @@ const Layout = ({ children }) => {
 
   useEffect(() => {
     const handleScroll = () => {
-      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalScroll > 0) {
-        setScrollProgress((window.pageYOffset / totalScroll) * 100);
-      }
+      const shouldShow = window.scrollY > 320;
+      setShowBackToTop((prev) => (prev === shouldShow ? prev : shouldShow));
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -53,23 +53,27 @@ const Layout = ({ children }) => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-on-surface relative selection:bg-primary-container selection:text-on-primary-container overflow-hidden transition-colors duration-300">
-      <div className="absolute inset-0 pointer-events-none opacity-20 -z-10 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-      <div className="absolute inset-0 pointer-events-none opacity-30 -z-10 bg-[radial-gradient(circle_at_50%_120%,var(--primary-glow-terminal),transparent_70%)]"></div>
+    <div className="min-h-screen flex flex-col bg-background text-on-surface relative selection:bg-primary-container selection:text-on-primary-container overflow-x-clip transition-colors duration-300">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-primary focus:text-background focus:rounded font-label-sm text-xs font-bold"
+      >
+        Skip to content
+      </a>
 
-      <nav className="bg-background/80 backdrop-blur-xl fixed top-0 w-full z-40 border-b border-white/10 transition-colors duration-300">
+      <nav className="bg-background/85 backdrop-blur-xl fixed top-0 w-full z-40 border-b border-white/10 transition-colors duration-300">
         
-        <div 
-          className="absolute top-0 left-0 h-[2px] bg-primary shadow-[0_0_8px_var(--primary-color)] transition-all duration-100"
-          style={{ width: `${scrollProgress}%` }}
+        <motion.div
+          className="absolute top-0 left-0 right-0 h-[2px] bg-primary origin-left"
+          style={{ scaleX }}
         />
 
         <div className="max-w-7xl mx-auto px-4 md:px-6 h-20 flex items-center justify-between">
           <Link 
             to="/" 
-            className="font-display-lg text-lg sm:text-xl text-primary tracking-tighter flex items-center gap-2"
+            className="font-display-lg text-lg sm:text-xl text-primary tracking-tighter flex items-center gap-2 whitespace-nowrap"
           >
-            <TerminalIcon className="w-5 h-5 text-primary" />
+            <TerminalIcon className="w-5 h-5 text-primary shrink-0" />
             <span>ELVİN NƏBİYEV</span>
           </Link>
 
@@ -80,7 +84,7 @@ const Layout = ({ children }) => {
                   to={link.path}
                   onMouseEnter={() => prefetchRoute(link.path)}
                   className={({ isActive }) =>
-                    `font-label-sm text-xs uppercase tracking-widest transition-colors py-1 ${
+                    `font-label-sm text-xs uppercase tracking-widest transition-colors py-1 whitespace-nowrap ${
                       isActive
                         ? 'text-primary border-b-2 border-primary font-bold'
                         : 'text-on-surface-variant hover:text-primary'
@@ -96,12 +100,14 @@ const Layout = ({ children }) => {
           <div className="hidden md:flex items-center gap-4">
             
             <button
+              type="button"
               onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              className="relative w-12 h-6 rounded-full bg-white/10 p-0.5 border border-white/15 transition-colors focus:outline-none flex items-center shadow-inner cursor-pointer"
+              className="relative w-12 h-6 rounded-full bg-white/10 p-0.5 border border-white/15 transition-colors flex items-center cursor-pointer"
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
               title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
             >
               <div 
-                className={`w-5 h-5 rounded-full flex items-center justify-center transition-transform duration-300 shadow-md ${
+                className={`w-5 h-5 rounded-full flex items-center justify-center transition-transform duration-300 shadow-sm ${
                   theme === 'light' ? 'translate-x-6 bg-amber-400 text-amber-950' : 'translate-x-0 bg-primary text-background'
                 }`}
               >
@@ -113,9 +119,10 @@ const Layout = ({ children }) => {
               <Globe className="w-3.5 h-3.5 text-on-surface-variant" />
               {languages.map((lang) => (
                 <button
+                  type="button"
                   key={lang}
                   onClick={() => setLanguage(lang)}
-                  className={`px-2 py-0.5 rounded font-label-sm text-xs font-bold transition-colors ${
+                  className={`px-2 py-0.5 rounded font-label-sm text-xs font-bold transition-colors cursor-pointer ${
                     language === lang
                       ? 'bg-primary text-background'
                       : 'text-on-surface-variant hover:text-primary'
@@ -129,8 +136,9 @@ const Layout = ({ children }) => {
           </div>
 
           <button
+            type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden text-primary focus:outline-none min-w-[44px] min-h-[44px] flex items-center justify-center"
+            className="md:hidden text-primary min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer"
             aria-label={isMobileMenuOpen ? 'Close mobile menu' : 'Open mobile menu'}
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -180,11 +188,13 @@ const Layout = ({ children }) => {
                     {theme === 'dark' ? <Moon className="w-4 h-4 text-primary" /> : <Sun className="w-4 h-4 text-yellow-400" />} Mode
                   </span>
                   <button
+                    type="button"
                     onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                    className="relative w-12 h-6 rounded-full bg-white/10 p-0.5 border border-white/15 transition-colors focus:outline-none flex items-center shadow-inner cursor-pointer"
+                    aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                    className="relative w-12 h-6 rounded-full bg-white/10 p-0.5 border border-white/15 transition-colors flex items-center cursor-pointer"
                   >
                     <div 
-                      className={`w-5 h-5 rounded-full flex items-center justify-center transition-transform duration-300 shadow-md ${
+                      className={`w-5 h-5 rounded-full flex items-center justify-center transition-transform duration-300 shadow-sm ${
                         theme === 'light' ? 'translate-x-6 bg-amber-400 text-amber-950' : 'translate-x-0 bg-primary text-background'
                       }`}
                     >
@@ -200,12 +210,13 @@ const Layout = ({ children }) => {
                   <div className="flex gap-2">
                     {languages.map((lang) => (
                       <button
+                        type="button"
                         key={lang}
                         onClick={() => {
                           setLanguage(lang);
                           setIsMobileMenuOpen(false);
                         }}
-                        className={`px-3 py-1 rounded font-label-sm text-xs font-bold transition-colors ${
+                        className={`px-3 py-1 rounded font-label-sm text-xs font-bold transition-colors cursor-pointer ${
                           language === lang ? 'bg-primary text-background' : 'border border-white/10 text-on-surface-variant'
                         }`}
                       >
@@ -220,7 +231,7 @@ const Layout = ({ children }) => {
         </AnimatePresence>
       </nav>
 
-      <main className="flex-grow pt-20 relative z-10">
+      <main id="main-content" className="flex-grow pt-20 relative z-10">
         {children}
       </main>
 
@@ -249,9 +260,9 @@ const Layout = ({ children }) => {
             <div className="font-code-snippet text-xs text-on-surface-variant">
               © {new Date().getFullYear()} Elvin Nəbiyev. {t('nav.rights')}
             </div>
-            <div className="flex items-center gap-2 font-label-sm text-[10px] text-primary uppercase">
-              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-              <span>Bakı, Azərbaycan</span>
+            <div className="flex items-center gap-2 font-label-sm text-[11px] text-on-surface-variant uppercase">
+              <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>{t('home.location')}</span>
             </div>
           </div>
 
@@ -259,11 +270,13 @@ const Layout = ({ children }) => {
       </footer>
 
       <motion.button
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: scrollProgress > 15 ? 1 : 0, scale: scrollProgress > 15 ? 1 : 0.8 }}
-        transition={{ duration: 0.3 }}
+        type="button"
+        initial={{ opacity: 0, scale: 0.85 }}
+        animate={{ opacity: showBackToTop ? 1 : 0, scale: showBackToTop ? 1 : 0.85 }}
+        transition={{ duration: 0.25 }}
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-        className={`fixed bottom-6 right-6 z-50 p-3 rounded-full bg-primary text-background shadow-[0_0_20px_var(--primary-glow-btn)] hover:scale-110 active:scale-95 transition-transform ${scrollProgress > 15 ? 'pointer-events-auto' : 'pointer-events-none'}`}
+        className={`fixed bottom-6 right-6 z-40 p-3 rounded-full bg-primary text-background shadow-lg hover:opacity-90 active:scale-95 transition-all cursor-pointer ${showBackToTop ? 'pointer-events-auto' : 'pointer-events-none'}`}
+        aria-label="Scroll to top"
         title="Yuxarı qalx / Scroll to Top"
       >
         <ChevronUp className="w-5 h-5 stroke-[2.5]" />

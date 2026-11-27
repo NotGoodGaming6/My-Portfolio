@@ -59,8 +59,15 @@ const BlogPostPage = () => {
 
   if (loading) {
     return (
-      <div className="w-full min-h-[calc(100vh-80px)] flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-t-2 border-primary"></div>
+      <div className="max-w-4xl mx-auto px-4 md:px-6 py-16 space-y-6 animate-pulse min-h-[calc(100dvh-80px)]" aria-busy="true">
+        <div className="h-4 w-24 bg-white/10 rounded" />
+        <div className="h-10 w-3/4 bg-white/10 rounded" />
+        <div className="aspect-video w-full bg-white/5 rounded-xl" />
+        <div className="space-y-3 pt-4">
+          <div className="h-4 w-full bg-white/5 rounded" />
+          <div className="h-4 w-5/6 bg-white/5 rounded" />
+          <div className="h-4 w-4/6 bg-white/5 rounded" />
+        </div>
       </div>
     );
   }
@@ -82,7 +89,7 @@ const BlogPostPage = () => {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.4 }}
-      className="w-full min-h-[calc(100vh-80px)]"
+      className="w-full min-h-[calc(100dvh-80px)]"
     >
       <article className="max-w-4xl mx-auto px-4 md:px-6 py-12">
         <Link to="/blog" className="inline-flex items-center gap-2 text-primary font-label-sm text-xs uppercase tracking-wider hover:underline mb-8">

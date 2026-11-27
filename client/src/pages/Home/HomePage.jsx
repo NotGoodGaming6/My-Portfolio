@@ -1,12 +1,11 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { Terminal, ArrowRight, Code, Database, Cpu, Globe, Server, MapPin, GraduationCap, Mail, Briefcase } from 'lucide-react';
+import { Terminal, ArrowRight, Mail, Star } from 'lucide-react';
 import SplitText from '@/components/reactbits/SplitText';
 import SpotlightCard from '@/components/reactbits/SpotlightCard';
 import BlurText from '@/components/reactbits/BlurText';
 import ClickSpark from '@/components/reactbits/ClickSpark';
-import DecryptText from '@/components/DecryptText';
 import useDocumentMetadata from '@/hooks/useDocumentMetadata';
 import { useLanguage } from '@/context/LanguageContext';
 import { animate, stagger, createScope } from 'animejs';
@@ -87,21 +86,24 @@ const HomePage = () => {
       {
         title: "SoleStyle-Shoe-Store-Website",
         description: "Müasir MERN Stack e-ticarət ayaqqabı mağazası platforması. Filterləmə, səbət, istifadəçi profili və dinamik interfeys.",
-        tags: ["React / Node.js", "⭐ 5"],
+        tags: ["React / Node.js"],
+        stars: 5,
         imgSrc: "/project-previews/solestyle.webp?v=1.1",
         repoUrl: "https://github.com/NotGoodGaming6/SoleStyle-Shoe-Store-Website"
       },
       {
         title: "Vortex-Game-Store-Website",
         description: "Oyunlar üçün rəqəmsal mağaza platforması. Oyun kataloqu, səbət və kiber interfeys.",
-        tags: ["React / Tailwind", "⭐ 4"],
+        tags: ["React / Tailwind"],
+        stars: 4,
         imgSrc: "/project-previews/vortex.webp?v=1.1",
         repoUrl: "https://github.com/NotGoodGaming6/Vortex-Game-Store-Website"
       },
       {
         title: "Car-Sale-Website",
         description: "Avtomobil alqı-satqısı və icarəsi platforması. Marka, Model və Qiymət üzrə ətraflı süzgəc.",
-        tags: ["JavaScript", "⭐ 3"],
+        tags: ["JavaScript"],
+        stars: 3,
         imgSrc: "/project-previews/cars.webp?v=1.1",
         repoUrl: "https://github.com/NotGoodGaming6/Car-Sale-Website"
       }
@@ -120,7 +122,8 @@ const HomePage = () => {
             .map((repo) => ({
               title: repo.name,
               description: repo.description || t('projects.noDesc'),
-              tags: [repo.language || "HTML", `⭐ ${repo.stargazers_count}`],
+              tags: [repo.language || "HTML"],
+              stars: repo.stargazers_count ?? 0,
               imgSrc: localPreviews[repo.name]
                 ? localPreviews[repo.name]
                 : (repo.homepage 
@@ -157,39 +160,30 @@ const HomePage = () => {
       transition={{ duration: 0.5 }}
       className="w-full"
     >
-      <section className="min-h-[calc(100vh-80px)] flex items-center px-4 md:px-6 max-w-7xl mx-auto relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/5 via-background to-background -z-10 pointer-events-none"></div>
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 w-full relative z-10 py-12 items-center">
+      <section className="min-h-[calc(100dvh-80px)] flex items-center px-4 md:px-6 max-w-7xl mx-auto relative overflow-hidden">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 w-full relative z-10 py-12 items-center">
           <motion.div 
-            initial={{ opacity: 0, x: -50 }}
+            initial={{ opacity: 0, x: -30 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ type: "spring", stiffness: 100, damping: 15 }}
+            transition={{ type: "spring", stiffness: 100, damping: 18 }}
             className="md:col-span-7 flex flex-col justify-center"
           >
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-              className="inline-flex items-center gap-2 mb-4"
-            >
-              <span className="w-2.5 h-2.5 bg-primary rounded-full animate-ping"></span>
-              <span className="font-label-sm text-sm text-primary uppercase tracking-widest font-bold">{t('home.systemOnline')}</span>
-              <span className="text-white/20">•</span>
-              <span className="font-label-sm text-xs bg-primary/10 text-primary px-2.5 py-0.5 rounded border border-primary/20">{t('home.openToWork')}</span>
-            </motion.div>
+            <div className="inline-flex items-center gap-2.5 mb-5 self-start">
+              <span className="w-2 h-2 bg-emerald-500 rounded-full"></span>
+              <span className="font-label-sm text-xs text-primary tracking-wider font-medium">{t('home.openToWork')}</span>
+            </div>
             
-            <h1 className="font-display-lg text-3xl sm:text-5xl md:text-6xl text-on-surface mb-4 leading-tight">
+            <h1 className="font-display-lg text-3xl sm:text-5xl md:text-6xl text-on-surface mb-4 leading-[1.1] tracking-tight">
               <SplitText
                 text={t('home.heroTitle')}
                 delay={25}
                 duration={0.6}
                 ease="easeOut"
                 splitBy="chars"
-                from={{ opacity: 0, y: 40, filter: 'blur(10px)' }}
+                from={{ opacity: 0, y: 32, filter: 'blur(8px)' }}
                 to={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
                 threshold={0.1}
               />
-              <span className="cursor-pulse"></span>
             </h1>
 
             <p className="font-headline-md text-lg sm:text-xl text-primary mb-6 font-bold flex flex-wrap items-center gap-2">
@@ -198,27 +192,27 @@ const HomePage = () => {
               <span className="text-on-surface-variant font-normal text-base sm:text-lg">{t('home.role')}</span>
             </p>
 
-            <div className="font-body-lg text-sm sm:text-base md:text-lg text-on-surface-variant mb-8 sm:mb-10 max-w-2xl border-l border-primary/40 pl-4 bg-primary/5 py-2 rounded-r-lg">
+            <div className="font-body-lg text-sm sm:text-base md:text-lg text-on-surface-variant mb-8 sm:mb-10 max-w-[65ch] leading-relaxed">
               <BlurText
                 text={t('home.heroBio')}
                 delay={30}
                 duration={0.6}
-                blur={12}
+                blur={10}
                 splitBy="words"
               />
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
               <ClickSpark className="w-full sm:w-auto" sparkColor="var(--primary-color)" sparkCount={10} sparkSize={8}>
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="w-full sm:w-auto">
-                  <Link to="/projects" className="bg-primary text-background font-label-sm text-sm uppercase px-8 py-4 border border-transparent scan-line font-bold block rounded text-center shadow-[0_0_15px_var(--primary-glow-btn)]">
+                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="w-full sm:w-auto">
+                  <Link to="/projects" className="bg-primary text-background font-label-sm text-sm uppercase px-8 py-4 border border-transparent scan-line font-bold block rounded text-center whitespace-nowrap">
                     {t('home.viewWork')}
                   </Link>
                 </motion.div>
               </ClickSpark>
               <ClickSpark className="w-full sm:w-auto" sparkColor="var(--primary-color)" sparkCount={6} sparkSize={6}>
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="w-full sm:w-auto">
-                  <Link to="/contact" className="border border-outline text-on-surface-variant font-label-sm text-sm uppercase px-8 py-4 hover:border-primary hover:text-primary transition-colors block text-center rounded">
+                <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="w-full sm:w-auto">
+                  <Link to="/contact" className="border border-outline text-on-surface-variant font-label-sm text-sm uppercase px-8 py-4 hover:border-primary hover:text-primary transition-colors block text-center rounded whitespace-nowrap">
                     {t('home.contactMe')}
                   </Link>
                 </motion.div>
@@ -227,38 +221,28 @@ const HomePage = () => {
           </motion.div>
           
           <div className="md:col-span-5 flex items-center justify-center relative">
-            <motion.div 
-              animate={{ opacity: [0.2, 0.4, 0.2] }}
-              transition={{ repeat: Infinity, duration: 4, ease: "easeInOut" }}
-              className="absolute w-72 h-72 rounded-full bg-primary/20 blur-3xl"
-            ></motion.div>
-            
             <SpotlightCard
               spotlightColor="var(--primary-glow-color)"
-              spotlightSize={500}
+              spotlightSize={420}
               className="w-full max-w-md"
             >
             <motion.div 
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ type: "spring", stiffness: 80, delay: 0.3 }}
-              className="relative w-full glass-panel p-8 rounded-2xl border border-primary/30 shadow-[0_0_40px_var(--primary-glow-color)] text-center flex flex-col items-center gap-6"
+              transition={{ type: "spring", stiffness: 90, damping: 18, delay: 0.2 }}
+              className="relative w-full glass-panel p-8 rounded-2xl border border-primary/25 text-center flex flex-col items-center gap-6"
             >
-              <div className="relative w-60 h-60 sm:w-64 sm:h-64 rounded-full p-2 bg-gradient-to-tr from-primary via-white/20 to-primary/40 shadow-[0_0_30px_var(--primary-glow-color)]">
+              <div className="relative w-60 h-60 sm:w-64 sm:h-64 rounded-full p-1.5 bg-gradient-to-tr from-primary/60 via-white/15 to-primary/20">
                 <img 
-                  src="/ProfilePicture.webp" 
+                  src="/ProfilePicture.jpg" 
                   alt="Elvin Nəbiyev"
                   width="256"
                   height="256"
                   fetchPriority="high"
                   decoding="async"
-                  onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop";
-                  }}
                   className="w-full h-full object-cover object-top rounded-full border-2 border-[var(--app-bg)]"
                 />
-                <span className="absolute bottom-3 right-3 w-6 h-6 bg-green-500 border-2 border-[var(--app-bg)] rounded-full shadow-[0_0_12px_#22c55e]" title={t('home.openToWork')}></span>
+                <span className="absolute bottom-3 right-3 w-5 h-5 bg-emerald-500 border-2 border-[var(--app-bg)] rounded-full" title={t('home.openToWork')}></span>
               </div>
 
               <div>
@@ -271,7 +255,7 @@ const HomePage = () => {
                   href="https://github.com/NotGoodGaming6" 
                   target="_blank" 
                   rel="noreferrer"
-                  className="flex-1 py-2.5 px-3 bg-white/5 hover:bg-primary/20 hover:text-primary rounded-lg border border-white/10 transition-colors font-label-sm text-xs uppercase flex items-center justify-center gap-2 font-bold"
+                  className="flex-1 py-2.5 px-3 bg-white/5 hover:bg-primary/15 hover:text-primary rounded-lg border border-white/10 transition-colors font-label-sm text-xs uppercase flex items-center justify-center gap-2 font-bold"
                 >
                   GitHub
                 </a>
@@ -289,9 +273,9 @@ const HomePage = () => {
       </section>
 
       <section className="py-24 px-4 md:px-6 max-w-7xl mx-auto">
-        <div className="flex items-center justify-between mb-16">
-          <h2 className="font-headline-md text-2xl text-on-surface flex items-center gap-4">
-            <Terminal className="text-primary" />
+        <div className="flex items-center justify-between mb-12">
+          <h2 className="font-headline-md text-2xl text-on-surface flex items-center gap-3">
+            <Terminal className="text-primary w-5 h-5" />
             {t('home.featuredProjects')}
           </h2>
           <Link to="/projects" className="font-label-sm text-sm text-primary uppercase hover:underline flex items-center gap-2">
@@ -300,58 +284,61 @@ const HomePage = () => {
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[1, 2, 3].map((n) => (
-              <div key={n} className="bg-surface-container-low border border-white/5 rounded-lg p-6 flex flex-col gap-4 animate-pulse">
-                <div className="aspect-video bg-white/5 rounded w-full"></div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {[1, 2, 3].map((n, idx) => (
+              <div key={n} className={`bg-surface-container-low border border-white/5 rounded-2xl p-6 flex flex-col gap-4 animate-pulse ${idx === 0 ? 'md:col-span-2' : ''}`}>
+                <div className="aspect-video bg-white/5 rounded-xl w-full"></div>
                 <div className="h-6 bg-white/10 rounded w-2/3"></div>
                 <div className="h-4 bg-white/5 rounded w-full"></div>
-                <div className="flex gap-2 mt-4">
-                  <div className="h-6 bg-white/10 rounded w-16"></div>
-                  <div className="h-6 bg-white/10 rounded w-16"></div>
-                </div>
               </div>
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {featuredProjects.map((project, index) => (
-              <motion.a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noreferrer"
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                whileHover={{ y: -8, scale: 1.02 }}
-                viewport={{ once: true }}
-                transition={{ type: "spring", stiffness: 150, damping: 12 }}
-                key={project.title}
-                className="glass-panel p-6 rounded-lg glow-hover transition-all duration-300 group flex flex-col h-full cursor-pointer"
-              >
-                <div className="aspect-video bg-surface-container-highest rounded mb-6 relative overflow-hidden">
-                  <img 
-                    className="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-110 transition-all duration-500" 
-                    alt={project.title}
-                    src={project.imgSrc}
-                    loading="lazy"
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=600&auto=format&fit=crop";
-                    }}
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-50"></div>
-                </div>
-                <h3 className="font-headline-md text-xl text-on-surface mb-3 group-hover:text-primary transition-colors">{project.title}</h3>
-                <p className="font-body-md text-sm text-on-surface-variant mb-6 flex-grow">{project.description}</p>
-                <div className="flex flex-wrap gap-2 mb-2">
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="bg-primary/10 text-primary font-label-sm text-xs px-3 py-1 rounded">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </motion.a>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {featuredProjects.map((project, index) => {
+              const isLead = index === 0;
+              return (
+                <motion.a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  whileHover={{ y: -4 }}
+                  viewport={{ once: true }}
+                  transition={{ type: "spring", stiffness: 160, damping: 18 }}
+                  key={project.title}
+                  className={`glass-panel p-6 rounded-2xl glow-hover transition-all duration-300 group flex cursor-pointer ${
+                    isLead ? 'md:col-span-2 flex-col md:flex-row gap-8 items-center' : 'flex-col h-full'
+                  }`}
+                >
+                  <div className={`aspect-video bg-surface-container-highest rounded-xl relative overflow-hidden ${isLead ? 'w-full md:w-1/2 shrink-0' : 'w-full mb-6'}`}>
+                    <img 
+                      className="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" 
+                      alt={project.title}
+                      src={project.imgSrc}
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent opacity-60"></div>
+                  </div>
+                  <div className="flex flex-col flex-grow w-full">
+                    <h3 className="font-headline-md text-xl text-on-surface mb-3 group-hover:text-primary transition-colors">{project.title}</h3>
+                    <p className="font-body-md text-sm text-on-surface-variant mb-6 flex-grow leading-relaxed max-w-[60ch]">{project.description}</p>
+                    <div className="flex flex-wrap items-center gap-2 mt-auto">
+                      {project.tags.map((tag) => (
+                        <span key={tag} className="bg-primary/10 text-primary font-label-sm text-xs px-3 py-1 rounded">
+                          {tag}
+                        </span>
+                      ))}
+                      <span className="inline-flex items-center gap-1 bg-white/5 text-on-surface-variant font-label-sm text-xs px-2.5 py-1 rounded border border-white/10 tabular-nums">
+                        <Star className="w-3.5 h-3.5 text-primary" />
+                        {project.stars}
+                      </span>
+                    </div>
+                  </div>
+                </motion.a>
+              );
+            })}
           </div>
         )}
       </section>

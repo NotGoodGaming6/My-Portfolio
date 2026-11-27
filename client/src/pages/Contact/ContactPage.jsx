@@ -10,7 +10,6 @@ const ContactPage = () => {
   const { t } = useLanguage();
   useDocumentMetadata(t('nav.contact'), 'Initiate contact or send a message to discuss system architectures, consulting, and collaboration.');
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
-  const [focusedField, setFocusedField] = useState(null);
   const [status, setStatus] = useState('');
   const [copied, setCopied] = useState(false);
 
@@ -73,116 +72,88 @@ const ContactPage = () => {
       className="w-full"
     >
       <main className="max-w-7xl mx-auto px-4 md:px-6 py-12 flex flex-col gap-12">
-        <section className="flex flex-col gap-4 max-w-2xl mt-8">
-          <h1 className="font-display-lg text-4xl md:text-6xl text-primary tracking-tighter">
+        <section className="flex flex-col gap-4 max-w-[65ch] mt-8">
+          <h1 className="font-display-lg text-4xl md:text-6xl text-on-surface tracking-tight">
             <DecryptText text={t('contact.title')} />
           </h1>
-          <p className="font-body-lg text-lg text-on-surface-variant">
+          <p className="font-body-lg text-lg text-on-surface-variant leading-relaxed">
             {t('contact.subtitle')}
           </p>
         </section>
 
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div className="lg:col-span-7 glass-panel rounded-lg p-8 glow-hover transition-all duration-300">
+          <div className="lg:col-span-7 glass-panel rounded-2xl p-8 glow-hover transition-all duration-300">
             <form onSubmit={handleSubmit} className="flex flex-col gap-8">
               <div className="flex flex-col md:flex-row gap-8">
-                <div className="flex-1 relative">
+                <div className="flex-1">
                   <label className="font-label-sm text-xs text-primary mb-2 block uppercase tracking-widest" htmlFor="name">
                     {t('contact.nameLabel')}
                   </label>
-                  <div className="relative flex items-center">
-                    <input
-                      className="w-full py-2 bg-transparent border-b border-white/10 focus:border-primary focus:outline-none text-on-surface font-code-snippet text-sm transition-colors"
-                      id="name"
-                      name="name"
-                      value={form.name}
-                      onChange={handleChange}
-                      onFocus={() => setFocusedField('name')}
-                      onBlur={() => setFocusedField(null)}
-                      placeholder="John Doe"
-                      required
-                      type="text"
-                    />
-                    {focusedField === 'name' && (
-                      <span className="w-2 h-5 bg-primary absolute right-0 animate-pulse"></span>
-                    )}
-                  </div>
-                </div>
-                <div className="flex-1 relative">
-                  <label className="font-label-sm text-xs text-primary mb-2 block uppercase tracking-widest" htmlFor="email">
-                    {t('contact.emailLabel')}
-                  </label>
-                  <div className="relative flex items-center">
-                    <input
-                      className="w-full py-2 bg-transparent border-b border-white/10 focus:border-primary focus:outline-none text-on-surface font-code-snippet text-sm transition-colors"
-                      id="email"
-                      name="email"
-                      value={form.email}
-                      onChange={handleChange}
-                      onFocus={() => setFocusedField('email')}
-                      onBlur={() => setFocusedField(null)}
-                      placeholder="john@example.com"
-                      required
-                      type="email"
-                    />
-                    {focusedField === 'email' && (
-                      <span className="w-2 h-5 bg-primary absolute right-0 animate-pulse"></span>
-                    )}
-                  </div>
-                </div>
-              </div>
-              
-              <div className="relative">
-                <label className="font-label-sm text-xs text-primary mb-2 block uppercase tracking-widest" htmlFor="subject">
-                  {t('contact.subjectLabel')}
-                </label>
-                <div className="relative flex items-center">
                   <input
-                    className="w-full py-2 bg-transparent border-b border-white/10 focus:border-primary focus:outline-none text-on-surface font-code-snippet text-sm transition-colors"
-                    id="subject"
-                    name="subject"
-                    value={form.subject}
+                    className="w-full py-2.5 bg-transparent border-b border-white/15 focus:border-primary focus:outline-none text-on-surface placeholder:text-on-surface-variant/60 font-code-snippet text-sm transition-colors"
+                    id="name"
+                    name="name"
+                    value={form.name}
                     onChange={handleChange}
-                    onFocus={() => setFocusedField('subject')}
-                    onBlur={() => setFocusedField(null)}
-                    placeholder={t('contact.subjectPlaceholder')}
+                    placeholder={t('contact.namePlaceholder')}
                     required
                     type="text"
                   />
-                  {focusedField === 'subject' && (
-                    <span className="w-2 h-5 bg-primary absolute right-0 animate-pulse"></span>
-                  )}
+                </div>
+                <div className="flex-1">
+                  <label className="font-label-sm text-xs text-primary mb-2 block uppercase tracking-widest" htmlFor="email">
+                    {t('contact.emailLabel')}
+                  </label>
+                  <input
+                    className="w-full py-2.5 bg-transparent border-b border-white/15 focus:border-primary focus:outline-none text-on-surface placeholder:text-on-surface-variant/60 font-code-snippet text-sm transition-colors"
+                    id="email"
+                    name="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    placeholder={t('contact.emailPlaceholder')}
+                    required
+                    type="email"
+                  />
                 </div>
               </div>
               
-              <div className="relative">
+              <div>
+                <label className="font-label-sm text-xs text-primary mb-2 block uppercase tracking-widest" htmlFor="subject">
+                  {t('contact.subjectLabel')}
+                </label>
+                <input
+                  className="w-full py-2.5 bg-transparent border-b border-white/15 focus:border-primary focus:outline-none text-on-surface placeholder:text-on-surface-variant/60 font-code-snippet text-sm transition-colors"
+                  id="subject"
+                  name="subject"
+                  value={form.subject}
+                  onChange={handleChange}
+                  placeholder={t('contact.subjectPlaceholder')}
+                  required
+                  type="text"
+                />
+              </div>
+              
+              <div>
                 <label className="font-label-sm text-xs text-primary mb-2 block uppercase tracking-widest" htmlFor="message">
                   {t('contact.messageLabel')}
                 </label>
-                <div className="relative flex items-start">
-                  <textarea
-                    className="w-full py-2 bg-transparent border-b border-white/10 focus:border-primary focus:outline-none text-on-surface font-code-snippet text-sm transition-colors resize-none"
-                    id="message"
-                    name="message"
-                    value={form.message}
-                    onChange={handleChange}
-                    onFocus={() => setFocusedField('message')}
-                    onBlur={() => setFocusedField(null)}
-                    placeholder={t('contact.messagePlaceholder')}
-                    required
-                    rows="5"
-                  />
-                  {focusedField === 'message' && (
-                    <span className="w-2 h-5 bg-primary absolute right-2 bottom-2 animate-pulse"></span>
-                  )}
-                </div>
+                <textarea
+                  className="w-full py-2.5 bg-transparent border-b border-white/15 focus:border-primary focus:outline-none text-on-surface placeholder:text-on-surface-variant/60 font-code-snippet text-sm transition-colors resize-none"
+                  id="message"
+                  name="message"
+                  value={form.message}
+                  onChange={handleChange}
+                  placeholder={t('contact.messagePlaceholder')}
+                  required
+                  rows="5"
+                />
               </div>
               
               <div className="flex flex-col gap-4">
                 <Magnet strength={0.25} range={150}>
                   <button 
                     disabled={status === 'sending'}
-                    className="self-start px-8 py-3 bg-primary text-background font-headline-md text-sm uppercase font-bold flex items-center gap-2 hover:scale-95 transition-transform disabled:opacity-50 disabled:cursor-not-allowed" 
+                    className="self-start px-8 py-3 bg-primary text-background font-headline-md text-sm uppercase font-bold rounded flex items-center gap-2 hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed" 
                     type="submit"
                   >
                     {status === 'sending' ? (
@@ -228,7 +199,7 @@ const ContactPage = () => {
                   <div className="flex flex-col min-w-0">
                     <span className="font-label-sm text-[10px] text-on-surface-variant uppercase flex items-center gap-1.5">
                       {t('contact.email')}
-                      {copied && <span className="text-green-400 font-bold sm:hidden animate-pulse">(Kopyalandı!)</span>}
+                      {copied && <span className="text-emerald-400 font-bold sm:hidden">({t('contact.copiedShort')})</span>}
                     </span>
                     <span className="font-code-snippet text-sm text-on-surface group-hover:text-primary transition-colors truncate">elvinnbiyev322@gmail.com</span>
                   </div>
@@ -236,11 +207,11 @@ const ContactPage = () => {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="hidden sm:flex p-2 bg-white/5 hover:bg-primary/20 text-on-surface-variant hover:text-primary rounded border border-white/10 transition-colors items-center gap-1.5 font-label-sm text-[10px] uppercase shrink-0"
+                  className="hidden sm:flex p-2 bg-white/5 hover:bg-primary/20 text-on-surface-variant hover:text-primary rounded border border-white/10 transition-colors items-center gap-1.5 font-label-sm text-[10px] uppercase shrink-0 cursor-pointer"
                   title={t('contact.copyEmail')}
                 >
-                  {copied ? <Check className="w-3.5 h-3.5 text-green-400" /> : <Copy className="w-3.5 h-3.5" />}
-                  <span>{copied ? "OK!" : t('contact.copyEmail')}</span>
+                  {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copied ? t('contact.copiedShort') : t('contact.copyEmail')}</span>
                 </button>
               </div>
 
@@ -265,17 +236,17 @@ const ContactPage = () => {
               </a>
             </div>
 
-            <div className="glass-panel rounded-lg p-2 h-48 relative overflow-hidden glow-hover transition-all duration-300 group">
-              <img 
-                className="w-full h-full object-cover opacity-60 group-hover:opacity-100 transition-opacity duration-500 rounded" 
-                alt="Cyberpunk Baku Map" 
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEZN7sb942NATy4m8nRnm7gmfeVlK43aKJcdQd5rh2EHqJp54ZHoDAShH9iE__kZikgjGcXMfAwhnIjFobQS52GfO8NZBHTzwgBJGLvjaeBw1pyw0NMiacbHIKfb4m9y2uc_9IOS4MmAVHQ_gC3p9EFuIpI0OtA5WiV0p0Snzn8LA8hEFfSlTW9wGdNRkVS43vPZ6VimpAntP-1JlbNANjlMcY3NWnlV8_QTQz-6pyhDkp0hpjt8PsmQ"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#121212] to-transparent pointer-events-none"></div>
-              <div className="absolute bottom-4 left-4 flex items-center gap-2">
-                <MapPin className="text-primary w-4 h-4" />
-                <span className="font-code-snippet text-sm text-primary">{t('contact.location')}</span>
+            <div className="glass-panel rounded-2xl p-6 flex items-center justify-between gap-4 glow-hover transition-all duration-300">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 shrink-0 rounded bg-primary/10 flex items-center justify-center text-primary">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="font-label-sm text-[10px] text-on-surface-variant uppercase">UTC+4</span>
+                  <span className="font-code-snippet text-sm text-on-surface">{t('contact.location')}</span>
+                </div>
               </div>
+              <span className="font-code-snippet text-xs text-primary tabular-nums">40.4093° N, 49.8671° E</span>
             </div>
           </div>
         </section>
@@ -284,12 +255,12 @@ const ContactPage = () => {
       <AnimatePresence>
         {copied && (
           <motion.div 
-            initial={{ opacity: 0, y: 20, scale: 0.9 }}
+            initial={{ opacity: 0, y: 20, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.9 }}
-            className="fixed bottom-6 right-6 z-50 bg-[#0d1516] border border-primary/50 text-primary px-5 py-3 rounded-xl shadow-[0_0_25px_var(--primary-glow-color)] flex items-center gap-3 backdrop-blur-xl"
+            exit={{ opacity: 0, y: 20, scale: 0.95 }}
+            className="fixed bottom-6 right-6 z-50 bg-surface-container border border-primary/40 text-primary px-5 py-3 rounded-xl shadow-xl flex items-center gap-3 backdrop-blur-xl"
           >
-            <div className="w-7 h-7 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+            <div className="w-7 h-7 rounded-full bg-primary/15 flex items-center justify-center text-primary">
               <Check className="w-4 h-4" />
             </div>
             <span className="font-code-snippet text-xs font-bold text-on-surface">{t('contact.emailCopied')}</span>

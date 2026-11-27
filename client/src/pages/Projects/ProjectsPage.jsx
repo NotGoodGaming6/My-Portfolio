@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Terminal, Code, ExternalLink, X, CheckCircle2, Layers, Info } from 'lucide-react';
+import { Code, ExternalLink, X, CheckCircle2, Layers, Info, Star } from 'lucide-react';
 import DecryptText from '@/components/DecryptText';
 import TiltedCard from '@/components/reactbits/TiltedCard';
 import useDocumentMetadata from '@/hooks/useDocumentMetadata';
@@ -179,7 +179,8 @@ const ProjectsPage = () => {
         title: "SoleStyle-Shoe-Store-Website",
         description: "Tam responsiv MERN Stack e-ticarət platforması. İstifadəçi qeydiyyatı, JWT autentifikasiyası, səbət və istək siyahısı.",
         category: "Web",
-        tags: ["React / Node.js", "⭐ 5"],
+        tags: ["React / Node.js"],
+        stars: 5,
         imgSrc: "/project-previews/solestyle.webp?v=1.1",
         repoUrl: "https://github.com/NotGoodGaming6/SoleStyle-Shoe-Store-Website",
         liveUrl: "https://solestyle.vercel.app",
@@ -190,7 +191,8 @@ const ProjectsPage = () => {
         title: "Vortex-Game-Store-Website",
         description: "Oyun mağazası interfeysi və kiber dizayn. Dinamik slider, populyar oyun süzgəcləri və kupon sistemi.",
         category: "Web",
-        tags: ["React", "⭐ 4"],
+        tags: ["React"],
+        stars: 4,
         imgSrc: "/project-previews/vortex.webp?v=1.1",
         repoUrl: "https://github.com/NotGoodGaming6/Vortex-Game-Store-Website",
         liveUrl: null,
@@ -201,7 +203,8 @@ const ProjectsPage = () => {
         title: "Car-Sale-Website",
         description: "Avtomobil alqı-satqısı və icarəsi platforması. Marka, Model və Qiymət üzrə ətraflı süzgəc.",
         category: "Web",
-        tags: ["JavaScript", "⭐ 3"],
+        tags: ["JavaScript"],
+        stars: 3,
         imgSrc: "/project-previews/cars.webp?v=1.1",
         repoUrl: "https://github.com/NotGoodGaming6/Car-Sale-Website",
         liveUrl: null,
@@ -212,7 +215,8 @@ const ProjectsPage = () => {
         title: "Movie-Website",
         description: "StreamLab kinoteatr və film izləmə platforması. Treyler baxışı və IMDb reytinq inteqrasiyası.",
         category: "Web",
-        tags: ["React", "⭐ 3"],
+        tags: ["React"],
+        stars: 3,
         imgSrc: "/project-previews/movie.webp?v=1.1",
         repoUrl: "https://github.com/NotGoodGaming6/Movie-Website",
         liveUrl: null,
@@ -223,7 +227,8 @@ const ProjectsPage = () => {
         title: "NexaVerse-Website",
         description: "Texnologiya və innovasiya yönümlü müasir interfeysli landing page və veb platforma.",
         category: "Web",
-        tags: ["JavaScript", "⭐ 2"],
+        tags: ["JavaScript"],
+        stars: 2,
         imgSrc: "/project-previews/nexaverse.webp?v=1.1",
         repoUrl: "https://github.com/NotGoodGaming6/NexaVerse-Website",
         liveUrl: null,
@@ -234,7 +239,8 @@ const ProjectsPage = () => {
         title: "Shop-System",
         description: "Elektronika və texnologiya mağazası. Qiymət diapazonu süzgəci və canlı axtarış.",
         category: "Web",
-        tags: ["JavaScript", "⭐ 2"],
+        tags: ["JavaScript"],
+        stars: 2,
         imgSrc: "/project-previews/shop.webp?v=1.1",
         repoUrl: "https://github.com/NotGoodGaming6/Shop-System",
         liveUrl: null,
@@ -271,7 +277,8 @@ const ProjectsPage = () => {
                 title: repo.name,
                 description: repo.description || t('projects.noDesc'),
                 category: cat,
-                tags: [repo.language || "HTML", `⭐ ${repo.stargazers_count}`],
+                tags: [repo.language || "HTML"],
+                stars: repo.stargazers_count ?? 0,
                 imgSrc: localPreviews[repo.name]
                   ? localPreviews[repo.name]
                   : (repo.homepage 
@@ -305,14 +312,10 @@ const ProjectsPage = () => {
       className="max-w-7xl mx-auto px-4 md:px-6 py-12"
     >
       <header className="mb-12 border-b border-white/5 pb-8">
-        <div className="flex items-center gap-3 text-primary font-label-sm text-xs uppercase tracking-widest mb-2">
-          <Terminal className="w-4 h-4 animate-pulse" />
-          <span>PORTFOLIO_SYSTEM // V2.0</span>
-        </div>
-        <h1 className="font-display-lg text-4xl md:text-5xl text-on-surface mb-4">
+        <h1 className="font-display-lg text-4xl md:text-5xl text-on-surface tracking-tight mb-4">
           <DecryptText text={t('projects.title')} speed={40} />
         </h1>
-        <p className="font-body-md text-on-surface-variant max-w-2xl text-sm md:text-base">
+        <p className="font-body-md text-on-surface-variant max-w-[65ch] text-sm md:text-base leading-relaxed">
           {language === 'AZ' 
             ? 'Open-source repozitoriyalarım, veb platformalarım və arxitektura həllərim.'
             : (language === 'RU' 
@@ -347,7 +350,7 @@ const ProjectsPage = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.4, delay: index * 0.05 }}
-                className="bg-surface-container-low/90 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden group hover:border-primary/60 transition-all duration-400 flex flex-col h-full hover:shadow-[0_0_25px_var(--primary-glow-color)] relative"
+                className="bg-surface-container-low/90 backdrop-blur-md border border-white/10 rounded-2xl overflow-hidden group hover:border-primary/50 transition-all duration-300 flex flex-col h-full shadow-[0_12px_30px_-14px_rgba(0,0,0,0.4)] relative"
               >
                 <div 
                   onClick={() => setSelectedProject(project)}
@@ -387,12 +390,16 @@ const ProjectsPage = () => {
                     {project.description}
                   </p>
                   
-                  <div className="flex flex-wrap gap-2 mb-6">
+                  <div className="flex flex-wrap items-center gap-2 mb-6">
                     {project.tags.map((tag) => (
                       <span key={tag} className="font-label-sm text-[10px] uppercase bg-primary/10 text-primary px-2.5 py-1 rounded border border-primary/20">
                         {tag}
                       </span>
                     ))}
+                    <span className="inline-flex items-center gap-1 font-label-sm text-[10px] bg-white/5 text-on-surface-variant px-2 py-1 rounded border border-white/10 tabular-nums">
+                      <Star className="w-3 h-3 text-primary" />
+                      {project.stars}
+                    </span>
                   </div>
                   
                   <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/5">
@@ -440,7 +447,7 @@ const ProjectsPage = () => {
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
               onClick={(e) => e.stopPropagation()}
-              className="max-w-2xl w-full bg-background border border-primary/30 rounded-2xl overflow-hidden shadow-[0_0_40px_var(--primary-glow-color)] text-on-surface max-h-[90vh] flex flex-col"
+              className="max-w-2xl w-full bg-background border border-primary/25 rounded-2xl overflow-hidden shadow-2xl text-on-surface max-h-[90vh] flex flex-col"
             >
               <div className="relative h-60 w-full shrink-0 overflow-hidden">
                 <img 
@@ -450,8 +457,10 @@ const ProjectsPage = () => {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent"></div>
                 <button
+                  type="button"
                   onClick={() => setSelectedProject(null)}
-                  className="absolute top-4 right-4 bg-background/80 hover:bg-primary hover:text-background text-on-surface p-2 rounded-full backdrop-blur-md border border-white/10 transition-colors"
+                  aria-label={t('projects.close')}
+                  className="absolute top-4 right-4 bg-background/80 hover:bg-primary hover:text-background text-on-surface p-2 rounded-full backdrop-blur-md border border-white/10 transition-colors cursor-pointer"
                 >
                   <X className="w-5 h-5" />
                 </button>

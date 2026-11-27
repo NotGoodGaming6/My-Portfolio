@@ -39,6 +39,7 @@ export const translations = {
       frontend: "Frontend Mühəndisliyi",
       backend: "Backend Mühəndisliyi",
       infrastructure: "Verilənlər Bazası & Git",
+      aiTools: "Süni İntellekt Alətləri",
       uptime: "Təcrübə Dönəmi",
       historyHeader: "İcra və Təhsil Tarixçəsi",
       milestones: [
@@ -61,6 +62,13 @@ export const translations = {
           title: "Full Stack Course Certificate",
           issuer: "CODEART TRAINING CENTER",
           description: "MERN Stack (MongoDB, Express.js, React, Node.js) texnologiyaları üzrə tam kursun və real biznes layihələrinin hazırlanması mərhələsinin uğurlu tamamlanması."
+        },
+        {
+          title: "Full-Stack Internship Program",
+          issuer: "CODEART TRAINING CENTER",
+          date: "12.10.2026",
+          credentialId: "CDA20262322",
+          description: "Full-Stack təcrübə proqramının uğurlu tamamlanması — real layihələr üzərində praktiki iş, komanda əməkdaşlığı və müasir veb arxitektura təcrübəsi."
         }
       ]
     },
@@ -145,6 +153,7 @@ export const translations = {
       frontend: "Frontend Engineering",
       backend: "Backend Engineering",
       infrastructure: "Database & Git",
+      aiTools: "AI Tools",
       uptime: "Internship Term",
       historyHeader: "Execution & Education History",
       milestones: [
@@ -167,6 +176,13 @@ export const translations = {
           title: "Full Stack Course Certificate",
           issuer: "CODEART TRAINING CENTER",
           description: "Successful completion of MERN Stack (MongoDB, Express.js, React, Node.js) technologies and real-world business application development phase."
+        },
+        {
+          title: "Full-Stack Internship Program",
+          issuer: "CODEART TRAINING CENTER",
+          date: "12.10.2026",
+          credentialId: "CDA20262322",
+          description: "Successfully completed the Full-Stack Internship Program with hands-on production project development, team collaboration, and modern web architecture."
         }
       ]
     },
@@ -251,6 +267,7 @@ export const translations = {
       frontend: "Фронтенд Инженерия",
       backend: "Бэкенд Инженерия",
       infrastructure: "Базы Данных и Git",
+      aiTools: "Инструменты ИИ",
       uptime: "Период Практики",
       historyHeader: "Опыт и Образование",
       milestones: [
@@ -273,6 +290,13 @@ export const translations = {
           title: "Full Stack Course Certificate",
           issuer: "CODEART TRAINING CENTER",
           description: "Успешное завершение полного курса по технологиям MERN Stack (MongoDB, Express.js, React, Node.js) и этапа разработки реальных бизнес-приложений."
+        },
+        {
+          title: "Full-Stack Internship Program",
+          issuer: "CODEART TRAINING CENTER",
+          date: "12.10.2026",
+          credentialId: "CDA20262322",
+          description: "Успешное завершение программы стажировки Full-Stack: практическая разработка реальных проектов, командная работа и современная веб-архитектура."
         }
       ]
     },

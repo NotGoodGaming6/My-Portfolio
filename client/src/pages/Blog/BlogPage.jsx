@@ -33,12 +33,12 @@ const BlogPage = () => {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -20 }}
       transition={{ duration: 0.5 }}
-      className="w-full min-h-[calc(100vh-80px)]"
+      className="w-full min-h-[calc(100dvh-80px)]"
     >
       <main className="max-w-7xl mx-auto px-4 md:px-6 py-12">
         <header className="mb-16 mt-8">
-          <h1 className="font-display-lg text-4xl md:text-6xl text-primary mb-4 flex items-center gap-3">
-            &gt; {t('blog.header')}<span className="cursor-pulse"></span>
+          <h1 className="font-display-lg text-4xl md:text-6xl text-on-surface tracking-tight mb-4">
+            {t('blog.header')}
           </h1>
         </header>
 
@@ -63,7 +63,7 @@ const BlogPage = () => {
                 whileHover={{ y: -8, scale: 1.02 }}
                 transition={{ type: "spring", stiffness: 150, damping: 12 }}
                 key={post.slug}
-                className="bg-surface-container-low border border-white/5 rounded-lg overflow-hidden group hover:border-primary/50 transition-all duration-300 flex flex-col h-full hover:shadow-[0_0_15px_var(--primary-glow-color)]"
+                className="bg-surface-container-low border border-white/10 rounded-2xl overflow-hidden group hover:border-primary/50 transition-all duration-300 flex flex-col h-full shadow-[0_12px_28px_-14px_rgba(0,0,0,0.35)]"
               >
                 <div className="aspect-video w-full overflow-hidden relative">
                   <img 
